@@ -6,7 +6,7 @@ public class Startup
 {
     public void ConfigureServices(IServiceCollection services) // Зависимые сервисы
     {
-        
+        services.AddRazorPages(); // Добавление сервисов Razor Pages
     }
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     // Конвейер HTTP запросов и маршрутизацию конечных точек
@@ -21,6 +21,7 @@ public class Startup
         app.UseStaticFiles();
         app.UseEndpoints(endpoints =>
         {
+            endpoints.MapRazorPages();
             endpoints.MapGet("/hello", () => "Hello World!");
         });
     }
