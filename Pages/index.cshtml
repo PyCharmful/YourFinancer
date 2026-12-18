@@ -1,0 +1,20 @@
+﻿@page
+@using System.Globalization
+@functions
+{
+    public string? TimeNow { get; set; }
+    public void OnGet()
+    {
+        ViewData["Title"] = "YourFinancer";
+        Model.TimeNow = DateTime.Now.ToString("hh:mm:ss tt", CultureInfo.InvariantCulture);
+    }
+}
+<div class="main">
+    <h1 class="display-3">YourFinancer</h1>
+    <p class="lead">You provide the funds, we perform the analysis</p>
+    <hr />
+    <p>Now @Model.TimeNow!</p>
+    <p>
+        <a class="btn btn-primary" href="menu">Test Button</a>
+    </p>    
+</div>        

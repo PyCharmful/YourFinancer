@@ -22,7 +22,6 @@ public class Startup
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapRazorPages();
-            endpoints.MapGet("/hello", () => "Hello World!");
         });
     }
 }
