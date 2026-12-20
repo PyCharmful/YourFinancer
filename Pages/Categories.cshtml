@@ -1,0 +1,23 @@
+﻿@page
+@using System.Globalization
+@model YourFinancer.Pages.CategoriesModel
+    
+    <!-- Библиотека Charts.css для работы с диаграммами -->
+    <link rel="stylesheet" href="Styles/charts.min.css">
+
+        <h1 class = "catDisplay" align="center">Main Menu</h1>
+
+    <table class="charts-css column show-labels data-spacing-10" style="height: 250px; max-width: 500px;">
+        
+        <tbody>
+        @foreach (var category in Model.Categories)
+        {
+            var size = @category.Value / 10.0;
+            <tr>
+                <th scope="row">@category.Name</th>
+                <td style="--size: @size.ToString("0.##", CultureInfo.InvariantCulture);">@category.Value</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+        

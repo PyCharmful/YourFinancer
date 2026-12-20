@@ -1,12 +1,21 @@
 using System;
+using Microsoft.EntityFrameworkCore;
+using Database;
 
 namespace YourFinancer;
 
 public class Startup
 {
+    // Для передачи базы данных
+    private readonly IWebHostEnvironment _env;
+
+    public Startup(IWebHostEnvironment env) => _env = env;
+    
     public void ConfigureServices(IServiceCollection services) // Зависимые сервисы
     {
         services.AddRazorPages(); // Добавление сервисов Razor Pages
+        services.AddDbContext<FinancerContext>(options =>
+            options.UseSqlite($"Data Source={Path.Combine(_env.ContentRootPath, "Database", "Database", "financer.db")}"));
     }
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     // Конвейер HTTP запросов и маршрутизацию конечных точек
