@@ -1,0 +1,9 @@
+*.min.css linguist-generated
+*.min.js linguist-generated
+
+wwwroot/Styles/bootstrap* linguist-vendored
+wwwroot/Styles/charts.css linguist-vendored
+wwwroot/Styles/charts.min.css linguist-vendored
+
+
+
