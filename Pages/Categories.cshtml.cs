@@ -13,7 +13,7 @@ namespace YourFinancer.Pages
         }
         public record CategoryItem(string Name, int Value);
 
-        public List<CategoryItem> Categories { get; set; } = new();
+        public List<string> Categories { get; set; }
 
         public void OnGet()
         {
@@ -21,8 +21,6 @@ namespace YourFinancer.Pages
 
             Categories = context.Categories
                 .Select(c => c.Name)
-                .ToList()
-                .Select(name => new CategoryItem(name, Random.Shared.Next(1, 11))) 
                 .ToList();
         }
     }

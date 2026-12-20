@@ -12,10 +12,10 @@
         <tbody>
         @foreach (var category in Model.Categories)
         {
-            var size = @category.Value / 10.0;
+            var size = new Random().Next(1, 11);
             <tr>
-                <th scope="row">@category.Name</th>
-                <td style="--size: @size.ToString("0.##", CultureInfo.InvariantCulture);">@category.Value</td>
+                <th scope="row">@category</th>
+                <td style="--size: @size.ToString("0.##", CultureInfo.InvariantCulture);">@size</td>
             </tr>
         }
         </tbody>
