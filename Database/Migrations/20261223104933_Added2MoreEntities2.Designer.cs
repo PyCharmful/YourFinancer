@@ -2,16 +2,19 @@
 using Database;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Database.Migrations
+namespace YourFinancer.Database.Migrations
 {
     [DbContext(typeof(FinancerContext))]
-    partial class FinancerContextModelSnapshot : ModelSnapshot
+    [Migration("20261223104933_Added2MoreEntities2")]
+    partial class Added2MoreEntities2
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.16");

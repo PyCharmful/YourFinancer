@@ -1,6 +1,7 @@
+using Database;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Database;
+using Microsoft.EntityFrameworkCore;
 
 namespace YourFinancer.Pages
 {
@@ -11,17 +12,16 @@ namespace YourFinancer.Pages
         {
             this.context = context;
         }
-        public record CategoryItem(string Name, int Value);
-
-        public List<string> Categories { get; set; }
+        public Dictionary<string, long> Expenses { get; set; }
 
         public void OnGet()
         {
             ViewData["Title"] = "YourFinancer - MainMenu";
-
-            Categories = context.Categories
-                .Select(c => c.Name)
-                .ToList();
+            Expenses = context.Expenses
+                .Include(p => p.Category)
+                .GroupBy(x => x.Category.Name)
+                .ToDictionary(g => g.Key, 
+                    g => g.Sum(x => x.Amount));
         }
     }
 }

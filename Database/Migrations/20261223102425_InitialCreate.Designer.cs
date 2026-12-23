@@ -7,11 +7,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Database.Migrations
+namespace YourFinancer.Database.Migrations
 {
     [DbContext(typeof(FinancerContext))]
-    [Migration("20261220135220_InitMigration")]
-    partial class InitMigration
+    [Migration("20261223102425_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

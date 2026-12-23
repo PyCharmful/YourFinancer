@@ -6,16 +6,16 @@
     <link rel="stylesheet" href="Styles/charts.min.css">
 
         <h1 class = "catDisplay" align="center">Main Menu</h1>
-
-    <table class="charts-css column show-labels data-spacing-10" style="height: 250px; max-width: 500px;">
-        
+    
+    
+    <table class="charts-css column show-labels data-spacing-10" style="height: 250px; max-width: 300px; margin-top: 96px;">
+        <caption> Your Finances </caption>
         <tbody>
-        @foreach (var category in Model.Categories)
+        @foreach (var expense in Model.Expenses)
         {
-            var size = new Random().Next(1, 3);
             <tr>
-                <th scope="row">@category</th>
-                <td style="--size: @size.ToString("0.##", CultureInfo.InvariantCulture);">@size</td>
+                <th scope="row">@expense.Key</th>
+                <td style="--size: calc(@expense.Value / 1000);">@expense.Value</td>
             </tr>
         }
         </tbody>

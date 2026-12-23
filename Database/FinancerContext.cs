@@ -4,18 +4,13 @@ namespace Database;
 
 public class FinancerContext : DbContext
 {
-    // Оставляем для design-time (миграции через dotnet ef) и OnConfiguring-fallback
-    public FinancerContext()
-    {
-    }
+    public FinancerContext() { }
 
-    // Это использует AddDbContext из Startup.cs
-    public FinancerContext(DbContextOptions<FinancerContext> options)
-        : base(options)
-    {
-    }
+    public FinancerContext(DbContextOptions<FinancerContext> options) : base(options) { }
 
     public DbSet<Category> Categories { get; set; }
+    public DbSet<Expense> Expenses { get; set; }
+    public DbSet<User> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
