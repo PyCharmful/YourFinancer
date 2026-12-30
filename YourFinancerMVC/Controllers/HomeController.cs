@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using YourFinancerMVC.Models;
 
@@ -10,7 +11,11 @@ public class HomeController : Controller
     {
         return View();
     }
-
+    [Authorize(Roles = "Admin, User")]
+    public IActionResult Personal()
+    {
+        return View();
+    }
     public IActionResult Privacy()
     {
         return View();
