@@ -1,0 +1,26 @@
+﻿@model IEnumerable<UserRolesViewModel>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Role manager";
+}
+<h1>@ViewData["Title"]</h1>
+<div class="table">
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Email</th>
+            <th>Roles</th>
+        </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <th>@item.Email</th>
+                    <th>@string.Join(", ", item.List)</th>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

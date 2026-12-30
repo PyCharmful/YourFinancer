@@ -1,12 +1,16 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using YourFinancerMVC.Models;
 
 namespace YourFinancerMVC.Controllers;
 
+[Authorize(Roles = "Admin")]
 public class RolesController : Controller
 {
-    private string AdminRole = "Admin";
-    private string UserRole = "User";
+    private const string AdminRole = "Admin";
+    private const string UserRole = "User";
     
     private readonly RoleManager<IdentityRole> roleManager;
     private readonly UserManager<IdentityUser> userManager;
@@ -16,18 +20,24 @@ public class RolesController : Controller
         this.roleManager = roleManager;
         this.userManager = userManager;
     }
-
+    
     public async Task<IActionResult> Index()
     {
-        if (!(await roleManager.RoleExistsAsync(AdminRole)))
+        // Получение всего списка пользователей
+        var users = await userManager.Users.ToListAsync();
+        // Создание списка с ролями
+        List<UserRolesViewModel> roles = new List<UserRolesViewModel>();
+        // Заполнение списка с пользователями и их ролями
+        foreach (var user in users)
         {
-            await roleManager.CreateAsync(new IdentityRole(AdminRole));
+            var userRoles = await userManager.GetRolesAsync(user);
+            roles.Add(new UserRolesViewModel
+            {
+                UserId = user.Id,
+                Email = user.Email,
+                List = userRoles.ToArray()
+            });
         }
-        if (!(await roleManager.RoleExistsAsync(UserRole)))
-        {
-            await roleManager.CreateAsync(new IdentityRole(UserRole));
-        }
-        
-        return Redirect("/");
+        return View(roles);
     }
 }
