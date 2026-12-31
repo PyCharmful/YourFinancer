@@ -20,7 +20,7 @@ public class RolesController : Controller
         this.roleManager = roleManager;
         this.userManager = userManager;
     }
-    
+    [Route("/Roles")]
     public async Task<IActionResult> Index()
     {
         // Получение всего списка пользователей

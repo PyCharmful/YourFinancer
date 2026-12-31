@@ -5,6 +5,7 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <UserSecretsId>aspnet-YourFinancerMVC-519678b9-7ebe-4f0d-9f72-b706ea0c0c2d</UserSecretsId>
+        <ApplicationIcon>wwwroot\icon.ico</ApplicationIcon>
     </PropertyGroup>
 
     <ItemGroup>
