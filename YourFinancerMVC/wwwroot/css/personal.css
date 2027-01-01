@@ -1,0 +1,17 @@
+﻿/* 1. Сужаем общую область графика */
+#expenses-chart {
+    max-width: 512px;
+    margin: 256px auto;
+}
+
+/* 2. Увеличиваем отступы между столбцами */
+#expenses-chart .charts-css.column tbody tr {
+    padding-inline: 16px;
+}
+
+/* 3. Ограничиваем ширину самого столбца */
+#expenses-chart .charts-css.column tbody td {
+    max-height: 512px;
+    max-width: 256px;
+    margin-inline: auto;
+}

@@ -1,7 +1,32 @@
-﻿@model List<Expense>
+﻿@model List<PersonalStatsModel.CategoryStat>
 
 @{
     Layout = "_Layout";
     ViewData["Title"] = "Personal";
 }
-<h1>@User.Identity.Name statistics</h1>
+<head>
+    <link rel="stylesheet" href="~/css/charts.min.css">
+    <link rel="stylesheet" href="~/css/personal.css">
+</head>
+<h1 align="center">@User.Identity.Name statistics</h1>
+@if (Model is not null)
+{ 
+<div id="expenses-chart">
+    <table class="charts-css column show-labels datasets-spacing-16; style=&quot; ">
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <th scope="row">@c.CategoryName</th>
+                    <td style="--size: calc(@c.Amount / 1500);">@c.Amount</td>
+                </tr>
+            }
+        
+        </tbody>
+    </table>
+</div>
+}
+else
+{
+    <h3>There are no data to display. Please add it.</h3>
+}

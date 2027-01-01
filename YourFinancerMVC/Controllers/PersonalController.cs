@@ -10,20 +10,27 @@ namespace YourFinancerMVC.Controllers;
 
 public class PersonalController : Controller
 {
-    private ApplicationDbContext db;
+    private ApplicationDbContext _db;
     public PersonalController(ApplicationDbContext db)
     {
-        this.db = db;
+        _db = db;
     }
     [Route("/Personal")]
     [Authorize]
     public IActionResult Index()
     {
-        PersonalStatsModel personalStats = new PersonalStatsModel();
         // Достать данные текущего пользователя
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        var Expenses = db.Expenses.Where(x => x.UserId == userId).ToList();
         
-        return View("Personal", Expenses);
+        var stats = _db.Expenses
+                .Where(e => e.UserId == userId)
+                .GroupBy(e => new { e.Category.Name, e.Currency })
+                .Select(g => new PersonalStatsModel.CategoryStat {
+                    CategoryName = g.Key.Name,
+                    Amount = g.Sum(x => x.Amount),
+                    Currency = g.Key.Currency
+                })
+                .ToList();
+        return View("Personal", stats);
     }
 }
