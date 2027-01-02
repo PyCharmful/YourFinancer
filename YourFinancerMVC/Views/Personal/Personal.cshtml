@@ -1,5 +1,4 @@
-﻿@model List<PersonalStatsModel.CategoryStat>
-
+﻿@model PersonalStatsModel
 @{
     Layout = "_Layout";
     ViewData["Title"] = "Personal";
@@ -14,7 +13,7 @@
 <div id="expenses-chart">
     <table class="charts-css column show-labels datasets-spacing-16; style=&quot; ">
         <tbody>
-            @foreach (var c in Model)
+            @foreach (var c in Model.Stats)
             {
                 <tr>
                     <th scope="row">@c.CategoryName</th>
@@ -30,3 +29,11 @@ else
 {
     <h3>There are no data to display. Please add it.</h3>
 }
+<form asp-action="Personal" method="POST">
+    <select name="select">
+        @foreach (var c in Model.CategoryName)
+        {
+            <option value="@c">@c</option>
+        }
+    </select>
+</form>
